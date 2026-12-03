@@ -164,7 +164,7 @@ export default function App() {
         {/* Hero */}
         <section
           id="home"
-          className="relative h-[300px] sm:h-[380px] md:h-[520px] w-full overflow-hidden border-b border-red-900/60"
+          className="relative min-h-[300px] sm:min-h-[380px] md:min-h-[520px] w-full overflow-hidden border-b border-red-900/60"
         >
           {/* Background Video */}
           <video
