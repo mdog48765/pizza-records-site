@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FAQSection } from "./components/FAQSection";
+import { ShowsSection } from "./components/ShowsSection";
 
+/** @param {string} id */
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -8,6 +10,7 @@ function scrollToId(id) {
   window.scrollTo({ top: y, behavior: "smooth" });
 }
 
+/** @param {{ target: string, children: import("react").ReactNode }} props */
 function NavLink({ target, children }) {
   return (
     <button
@@ -20,7 +23,11 @@ function NavLink({ target, children }) {
   );
 }
 
-function SectionReveal({ id, className = "", children }) {
+/**
+ * @param {{ id?: string, className?: string, threshold?: number, children: import("react").ReactNode }} props
+ */
+function SectionReveal({ id, className = "", threshold = 0.2, children }) {
+  /** @type {import("react").RefObject<HTMLElement | null>} */
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -35,12 +42,12 @@ function SectionReveal({ id, className = "", children }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.2 }
+      { threshold }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <section
@@ -89,6 +96,7 @@ export default function App() {
             <nav className="hidden items-center gap-6 text-sm md:flex">
               <NavLink target="home">Home</NavLink>
               <NavLink target="shop">Shop</NavLink>
+              <NavLink target="shows">Shows</NavLink>
               <NavLink target="about">About</NavLink>
               <NavLink target="faq">FAQ</NavLink>
               <NavLink target="visit">Visit</NavLink>
@@ -142,8 +150,8 @@ export default function App() {
             <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm md:hidden">
               <NavLink target="home">Home</NavLink>
               <NavLink target="shop">Shop</NavLink>
-              <NavLink target="about">About</NavLink>
               <NavLink target="shows">Shows</NavLink>
+              <NavLink target="about">About</NavLink>
               <NavLink target="faq">FAQ</NavLink>
               <NavLink target="visit">Visit</NavLink>
             </nav>
@@ -178,7 +186,7 @@ export default function App() {
                 Pizza Records
                 <br />
                 <span className="text-red-500">
-                 Jacksonville, IL's Premiere Record Store
+                  Jacksonville, IL&apos;s Premiere Record Store
                 </span>
               </h1>
 
@@ -246,6 +254,12 @@ export default function App() {
           </div>
         </SectionReveal>
 
+        {/* Shows */}
+        <div id="shows">
+          <SectionReveal className="border-b border-red-900/60 bg-black/90" threshold={0}>
+            <ShowsSection />
+          </SectionReveal>
+        </div>
 
         {/* About */}
         <SectionReveal
@@ -275,14 +289,14 @@ export default function App() {
   were better than they expected, so they decided to give something
   bigger a shot. They moved into a tiny room in a building shared with
   other local businesses. Eventually, they outgrew that space, moved
-  into a larger room, and later found the location they're in today.
-  In the beginning, much of the store's inventory came straight from
+  into a larger room, and later found the location they&apos;re in today.
+  In the beginning, much of the store&apos;s inventory came straight from
   their own personal collection of more than 10,000 records.
 </p>
 
 <p className="mb-4 text-sm leading-relaxed text-slate-300 sm:text-base">
   For Devin and Heather, opening a record store was never just about
-  selling records. They've always loved music and wanted a place
+  selling records. They&apos;ve always loved music and wanted a place
   where they could share that love with other people. What started
   as a hobby grew into a business built around discovering music,
   collecting records, and connecting with people who share that
@@ -292,18 +306,18 @@ export default function App() {
 <p className="mb-4 text-sm leading-relaxed text-slate-300 sm:text-base">
   Their taste in music covers just about everything. Walk into Pizza
   Records on any given day and you might hear jazz, soul, classic
-  rock, punk, old-school rock 'n' roll, outlaw country, or even a
-  movie soundtrack. There's really no telling what they'll have
+  rock, punk, old-school rock &apos;n&apos; roll, outlaw country, or even a
+  movie soundtrack. There&apos;s really no telling what they&apos;ll have
   playing next.
 </p>
 
 <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
   At the end of the day, Devin and Heather want Pizza Records to be
-  a place people enjoy spending time. Whether you're digging
+  a place people enjoy spending time. Whether you&apos;re digging
   through crates looking for an old favorite, discovering an artist
-  you've never heard before, or just stopping in to see what's new,
-  they want you to feel welcome. It's the same love of music that
-  got them started, and it's what keeps the shop going today.
+  you&apos;ve never heard before, or just stopping in to see what&apos;s new,
+  they want you to feel welcome. It&apos;s the same love of music that
+  got them started, and it&apos;s what keeps the shop going today.
 </p>
 
               </div>
@@ -314,7 +328,7 @@ export default function App() {
           </div>
         </SectionReveal>
 
-         {/* FAQ Section */}
+        {/* FAQ Section */}
         <SectionReveal className="border-t border-red-900/60 bg-black/90">
           <FAQSection />
         </SectionReveal>

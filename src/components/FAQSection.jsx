@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const faqs = [
   {
@@ -47,19 +47,6 @@ const faqs = [
 
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer
-    }
-  }))
-};
-
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0); // first one open by default
 
@@ -68,7 +55,6 @@ export function FAQSection() {
       id="faq"
       className="bg-black/80 text-slate-100 py-16 border-t border-red-900"
     >
-      {/* FAQ Schema for SEO */}
       <div className="max-w-4xl mx-auto px-4">
         <div className="mb-8 text-center">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">
