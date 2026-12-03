@@ -24,14 +24,25 @@ function getVenueDate() {
   return `${year}-${month}-${day}`;
 }
 
-/** @param {{ show: (typeof shows)[number] & { ticketUrl?: string }, showTickets?: boolean }} props */
+/** @param {string} flyer */
+function getFlyerUrl(flyer) {
+  const path = flyer.trim();
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const publicPath = path.includes("/")
+    ? path.replace(/^\/?(?:public\/)?/, "")
+    : `shows/${path}`;
+  return `${import.meta.env.BASE_URL}${publicPath}`;
+}
+
+/** @param {{ show: (typeof shows)[number] & { ticketUrl?: string | null }, showTickets?: boolean }} props */
 function ShowCard({ show, showTickets = false }) {
   const ticketUrl = show.ticketUrl?.trim();
 
   return (
     <article className="grid gap-8 md:grid-cols-2 md:items-start">
       <img
-        src={`${import.meta.env.BASE_URL}shows/${show.flyer}`}
+        src={getFlyerUrl(show.flyer)}
         alt={`${show.title} event flyer`}
         className="w-full max-w-xs rounded-2xl border border-red-900 shadow-lg"
         loading="lazy"
